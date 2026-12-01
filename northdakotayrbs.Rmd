@@ -38,7 +38,7 @@ library(sas7bdat)
 
 ```{r}
 ####UPDATE to reflect the current year data working with
-year_yrbs <- '2023'
+year_yrbs <- '2025'
 
 statefile <- 'northdakota'
 statename <- 'North Dakota'
@@ -59,8 +59,8 @@ yrbs_data <- read_excel(path='./Input/health/northdakota_allyears_yrbssadorhopel
          dataformat=DataFormat,
          location=Location,
          locationid=LocationId,
+         locationtype=LocationType,
          gender=Gender) %>%
-  mutate(locationtype='State') %>%
   mutate(state=statename) %>%
   mutate(varname='yrbs_sadhopelessamonghighschoolstudents')
 
@@ -157,8 +157,8 @@ yrbs_data <- read_excel(path='./Input/health/northdakota_allyears_yrbssadorhopel
          dataformat=DataFormat,
          location=Location,
          locationid=LocationId,
+         locationtype=LocationType,
          race=Race) %>%
-  mutate(locationtype='State') %>%
   mutate(state=statename) %>%
   mutate(varname='yrbs_sadhopelessamonghighschoolstudents_race')
 
@@ -183,7 +183,7 @@ upload_data_yrbs <- dbGetQuery(con,yrbs_sql) %>%
          Location=location,
          TimeFrame=timeframe,
          DataFormat=dataformat,
-         race=Race,
+         Race=race,
          Data=data)
 
 
@@ -197,7 +197,7 @@ write.csv(upload_data_yrbs,file=paste0("./Output/health/northdakota_",year_yrbs,
 #attempted suicide by gender
 ```{r}
 #input the file with all years of data
-yrbs_data <- read_excel(path='./Input/health/northdakota_allyears_yrbsattemptedsuicide.xlsx.xlsx') %>%
+yrbs_data <- read_excel(path='./Input/health/northdakota_allyears_yrbsattemptedsuicide.xlsx') %>%
   
   #subset for most recent year
   subset(TimeFrame==year_yrbs) %>%
@@ -207,8 +207,8 @@ yrbs_data <- read_excel(path='./Input/health/northdakota_allyears_yrbsattempteds
          dataformat=DataFormat,
          location=Location,
          locationid=LocationId,
+         locationtype=LocationType,
          gender=Gender) %>%
-  mutate(locationtype='State') %>%
   mutate(state=statename) %>%
   mutate(varname='yrbs_suicideattemptsamonghighschoolstudents')
 
@@ -296,7 +296,7 @@ write.csv(upload_data_yrbs,file=paste0("./Output/health/northdakota_",year_yrbs,
 #attempted suicide by race
 ```{r}
 #input the file with all years of data
-yrbs_data <- read_excel(path='./Input/health/northdakota_allyears_yrbsattemptedsuicidebyrace.xlsx.xlsx') %>%
+yrbs_data <- read_excel(path='./Input/health/northdakota_allyears_yrbsattemptedsuicidebyrace.xlsx') %>%
   
   #subset for most recent year
   subset(TimeFrame==year_yrbs) %>%
@@ -306,8 +306,8 @@ yrbs_data <- read_excel(path='./Input/health/northdakota_allyears_yrbsattempteds
          dataformat=DataFormat,
          location=Location,
          locationid=LocationId,
+         locationtype=LocationType,
          race=Race) %>%
-  mutate(locationtype='State') %>%
   mutate(state=statename) %>%
   mutate(varname='yrbs_suicideattemptsamonghighschoolstudents_race')
 
@@ -332,7 +332,7 @@ upload_data_yrbs <- dbGetQuery(con,yrbs_sql) %>%
          Location=location,
          TimeFrame=timeframe,
          DataFormat=dataformat,
-         race=Race,
+         Race=race,
          Data=data)
 
 
