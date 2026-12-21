@@ -30,7 +30,7 @@ library(naniar)
 
 ```{r}
 ####UPDATE to reflect the current year data working with
-year <- '2025'
+year <- '2026'
 
 
 statefile <- 'montana'
@@ -57,8 +57,8 @@ homevisitingdata <- read_excel(path=paste0("./Input/health/montana_",year,"_HMF 
 homevisitingdata2 <- homevisitingdata %>% 
   
   rename(location=COUNTY,
-        families_2025=`FAMILIES SERVED...6`,
-         children_2025=`CHILDREN SERVED...7`) %>%
+        families_2026=`FAMILIES SERVED...8`,
+         children_2026=`CHILDREN SERVED...9`) %>%
   
   #remove footnotes
   subset(location!='Notes:') %>%
